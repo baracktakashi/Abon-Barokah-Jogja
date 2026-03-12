@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abon Nusantara - Pesan Abon Berkualitas</title>
+    <style>
+        /* Pengaturan Dasar */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fdfbf7;
+            color: #333;
+        }
+        
+        /* Header & Navigasi */
+        header {
+            background-color: #d35400;
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 15px;
+            font-weight: bold;
+        }
+        nav a:hover {
+            color: #f1c40f;
+        }
+
+        /* Bagian Hero (Sambutan) */
+        .hero {
+            background: linear-gradient(rgba(211, 84, 0, 0.8), rgba(230, 126, 34, 0.8)), url('https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&q=80') center/cover;
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        .btn-pesan {
+            background-color: #f1c40f;
+            color: #d35400;
+            padding: 10px 25px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+        .btn-pesan:hover {
+            background-color: white;
+        }
+
+        /* Daftar Produk */
+        .produk-container {
+            padding: 50px 5%;
+            text-align: center;
+        }
+        .produk-container h2 {
+            color: #d35400;
+            margin-bottom: 30px;
+        }
+        .grid-produk {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .kartu-produk {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        .kartu-produk:hover {
+            transform: translateY(-5px);
+        }
+        .kartu-produk img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        .harga {
+            color: #e74c3c;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .btn-pilih {
+            background-color: #e67e22;
+            color: white;
+            border: none;
+            padding: 10px;
+            width: 100%;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .btn-pilih:hover {
+            background-color: #d35400;
+        }
+
+        /* Form Pemesanan WhatsApp */
+        .form-pemesanan {
+            background-color: #f9ebea;
+            padding: 50px 5%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .form-pemesanan h2 {
+            color: #d35400;
+        }
+        form {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 500px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn-whatsapp:hover {
+            background-color: #1ebe57;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Abon Nusantara</h1>
+        <nav>
+            <a href="#beranda">Beranda</a>
+            <a href="#produk">Produk</a>
+            <a href="#pesan">Pesan</a>
+        </nav>
+    </header>
+
+    <section id="beranda" class="hero">
+        <h2>Abon Asli, Rasa Tradisi</h2>
+        <p>Terbuat dari daging pilihan dan rempah-rempah alami kualitas terbaik. Gurih, renyah, dan tanpa bahan pengawet!</p>
+        <a href="#produk" class="btn-pesan">Lihat Menu Abon</a>
+    </section>
+
+    <section id="produk" class="produk-container">
+        <h2>Varian Abon Kami</h2>
+        <div class="grid-produk">
+            <div class="kartu-produk">
+                <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&q=80" alt="Abon Sapi">
+                <h3>Abon Sapi Premium</h3>
+                <p>Terbuat dari daging sapi murni tanpa campuran. Tekstur lembut dan bumbu meresap sempurna.</p>
+                <div class="harga">Rp 75.000 / 250gr</div>
+                <button class="btn-pilih" onclick="pilihProduk('Abon Sapi Premium')">Pesan Ini</button>
+            </div>
+            <div class="kartu-produk">
+                <img src="https://images.unsplash.com/photo-1598514982205-f36b96d1e8d4?auto=format&fit=crop&q=80" alt="Abon Ayam">
+                <h3>Abon Ayam Gurih</h3>
+                <p>Daging ayam dada pilihan, cocok untuk lauk makan anak-anak maupun camilan keluarga.</p>
+                <div class="harga">Rp 55.000 / 250gr</div>
+                <button class="btn-pilih" onclick="pilihProduk('Abon Ayam Gurih')">Pesan Ini</button>
+            </div>
+            <div class="kartu-produk">
+                <img src="https://images.unsplash.com/photo-1544025162-81111420d4d9?auto=format&fit=crop&q=80" alt="Abon Ikan Tuna">
+                <h3>Abon Ikan Tuna</h3>
+                <p>Kaya akan Omega 3. Rasanya gurih dengan sedikit sentuhan pedas manis yang bikin nagih.</p>
+                <div class="harga">Rp 65.000 / 250gr</div>
+                <button class="btn-pilih" onclick="pilihProduk('Abon Ikan Tuna')">Pesan Ini</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="pesan" class="form-pemesanan">
+        <h2>Formulir Pemesanan</h2>
+        <form id="formOrder">
+            <div class="form-group">
+                <label for="nama">Nama Lengkap:</label>
+                <input type="text" id="nama" placeholder="Masukkan nama Anda" required>
+            </div>
+            <div class="form-group">
+                <label for="produkPilihan">Pilih Produk:</label>
+                <select id="produkPilihan" required>
+                    <option value="" disabled selected>-- Pilih Varian Abon --</option>
+                    <option value="Abon Sapi Premium">Abon Sapi Premium - Rp 75.000</option>
+                    <option value="Abon Ayam Gurih">Abon Ayam Gurih - Rp 55.000</option>
+                    <option value="Abon Ikan Tuna">Abon Ikan Tuna - Rp 65.000</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="jumlah">Jumlah Kemasan:</label>
+                <input type="number" id="jumlah" min="1" value="1" required>
+            </div>
+            <div class="form-group">
+                <label for="alamat">Alamat Pengiriman Lengkap:</label>
+                <textarea id="alamat" rows="4" placeholder="Jalan, RT/RW, Kecamatan, Kota, Kode Pos" required></textarea>
+            </div>
+            <button type="button" class="btn-whatsapp" onclick="kirimKeWhatsApp()">
+                Kirim Pesanan via WhatsApp
+            </button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Abon Nusantara. Dibuat dengan cinta untuk keluarga Indonesia.</p>
+    </footer>
+
+    <script>
+        // Fungsi untuk scroll otomatis ke form dan memilih produk
+        function pilihProduk(namaProduk) {
+            document.getElementById('produkPilihan').value = namaProduk;
+            document.getElementById('pesan').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Fungsi memformat data form menjadi pesan WhatsApp
+        function kirimKeWhatsApp() {
+            // Ganti nomor ini dengan nomor WhatsApp bisnis Anda (gunakan 62 pengganti 0)
+            const nomorWA = "6285842808538"; 
+            
+            const nama = document.getElementById('nama').value;
+            const produk = document.getElementById('produkPilihan').value;
+            const jumlah = document.getElementById('jumlah').value;
+            const alamat = document.getElementById('alamat').value;
+
+            // Validasi sederhana agar form tidak kosong
+            if(!nama || !produk || !alamat) {
+                alert("Mohon lengkapi Nama, Pilihan Produk, dan Alamat Anda.");
+                return;
+            }
+
+            // Menyusun format pesan text WA
+            const pesan = `Halo Admin Abon Nusantara!%0A%0ASaya ingin memesan:%0A*Nama:* ${nama}%0A*Produk:* ${produk}%0A*Jumlah:* ${jumlah} kemasan%0A*Alamat:* ${alamat}%0A%0AMohon info total harga termasuk ongkos kirim. Terima kasih!`;
+
+            // Membuat link WhatsApp dan membuka tab baru
+            const linkWA = `https://wa.me/${nomorWA}?text=${pesan}`;
+            window.open(linkWA, '_blank');
+        }
+    </script>
+
+</body>
+</html>
